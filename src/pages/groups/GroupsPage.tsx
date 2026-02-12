@@ -1,0 +1,98 @@
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/shared/ui/button";
+import { ArrowLeft } from "lucide-react";
+import { twMerge } from "tailwind-merge";
+import { AttendanceTable } from "@/widgets/attendanceTable";
+
+const groups = [
+  [
+    { name: "1пк2", max: 30, total: 29 }, // отсутствует 1
+    { name: "1пк2", max: 30, total: 29 }, // отсутствует 1
+    { name: "1пк2", max: 30, total: 28 }, // отсутствует 2
+    { name: "1пк2", max: 30, total: 27 }, // отсутствует 3
+    { name: "1пк2", max: 30, total: NaN },
+    { name: "1пк2", max: 30, total: NaN },
+  ],
+  [
+    { name: "2бд3", max: 28, total: 27 }, // отсутствует 1
+    { name: "2бд3", max: 28, total: 27 }, // отсутствует 1
+    { name: "2бд3", max: 28, total: 26 }, // отсутствует 2
+    { name: "2бд3", max: 28, total: 25 }, // отсутствует 3
+    { name: "2бд3", max: 28, total: NaN },
+    { name: "2бд3", max: 28, total: NaN },
+  ],
+  [
+    { name: "2р3", max: 29, total: 28 }, // отсутствует 1
+    { name: "2р3", max: 29, total: 28 }, // отсутствует 1
+    { name: "2р3", max: 29, total: 27 }, // отсутствует 2
+    { name: "2р3", max: 29, total: 26 }, // отсутствует 3
+    { name: "2р3", max: 29, total: NaN },
+    { name: "2р3", max: 29, total: NaN },
+  ],
+  [
+    { name: "1бд2", max: 28, total: 28 }, // полная явка!
+    { name: "1бд2", max: 28, total: 27 }, // отсутствует 1
+    { name: "1бд2", max: 28, total: 27 }, // отсутствует 1
+    { name: "1бд2", max: 28, total: 26 }, // отсутствует 2
+    { name: "1бд2", max: 28, total: NaN },
+    { name: "1бд2", max: 28, total: NaN },
+  ],
+  [
+    { name: "1вб2", max: 30, total: 29 }, // отсутствует 1
+    { name: "1вб2", max: 30, total: 29 }, // отсутствует 1
+    { name: "1вб2", max: 30, total: 28 }, // отсутствует 2
+    { name: "1вб2", max: 30, total: 27 }, // отсутствует 3
+    { name: "1вб2", max: 30, total: NaN },
+    { name: "1вб2", max: 30, total: NaN },
+  ],
+  [
+    { name: "1ис2", max: 28, total: 27 }, // отсутствует 1
+    { name: "1ис2", max: 28, total: 27 }, // отсутствует 1
+    { name: "1ис2", max: 28, total: 26 }, // отсутствует 2
+    { name: "1ис2", max: 28, total: 25 }, // отсутствует 3
+    { name: "1ис2", max: 28, total: NaN },
+    { name: "1ис2", max: 28, total: NaN },
+  ],
+  [
+    { name: "3бп3", max: 29, total: 28 }, // отсутствует 1
+    { name: "3бп3", max: 29, total: 27 }, // отсутствует 2
+    { name: "3бп3", max: 29, total: 26 }, // отсутствует 3
+    { name: "3бп3", max: 29, total: 25 }, // отсутствует 4
+    { name: "3бп3", max: 29, total: NaN },
+    { name: "3бп3", max: 29, total: NaN },
+  ],
+];
+
+export function GroupsPage() {
+  const navigate = useNavigate();
+
+  return (
+    <>
+      <div className="space-y-8">
+        <Button
+          onClick={() => navigate("/departments")}
+          variant="default"
+          className="h-10 px-4 py-2"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Вернуться назад
+        </Button>
+        <div className="grid grid-cols-2 gap-6">
+          {groups.map((el) => (
+            <AttendanceTable header={el[0].name} attendance={el} />
+          ))}
+        </div>
+      </div>
+      <div className="flex justify-center">
+        <button
+          className={twMerge(
+            "mt-4 rounded-md border px-6 py-2",
+            " text-sm font-medium hover:bg-gray-100 transition"
+          )}
+        >
+          Показать ещё
+        </button>
+      </div>
+    </>
+  );
+}
