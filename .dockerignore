@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.github
+.vscode
+**/node_modules
+**/dist
+**/.cache
+**/.DS_Store
+dashboard_OKSEI-feature-backend-update/backend/bin
+dashboard_OKSEI-feature-backend-update/backend/tmp
+dashboard_OKSEI-feature-backend-update/backend/.vscode
