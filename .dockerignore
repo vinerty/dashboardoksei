@@ -2,6 +2,7 @@ node_modules
 dist
 .git
 .github
+<<<<<<< HEAD
 .vscode
 **/node_modules
 **/dist
@@ -10,3 +11,15 @@ dist
 dashboard_OKSEI-feature-backend-update/backend/bin
 dashboard_OKSEI-feature-backend-update/backend/tmp
 dashboard_OKSEI-feature-backend-update/backend/.vscode
+=======
+*.md
+.env
+.env.*
+dashboard_OKSEI-feature-backend-update
+modifyRequired*
+src/__tests__
+*.test.ts
+*.test.tsx
+vitest.config.ts
+bun.lock
+>>>>>>> aeaf778 (Fix dashboard: story mode, drilldown, docker build)

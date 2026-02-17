@@ -85,7 +85,11 @@ func main() {
 	)
 
 	// Инициализируем сервисы
+<<<<<<< HEAD
 	attendanceService := services.NewAttendanceService(cfg.AttendanceOutput)
+=======
+	attendanceService := services.NewAttendanceService(cfg.AttendanceOutput, cfg.StudentsOutput)
+>>>>>>> aeaf778 (Fix dashboard: story mode, drilldown, docker build)
 	lessonsService := services.NewLessonsService(database.DB)
 	dashboardMainService := services.NewDashboardService(database.DB)
 	thresholdsService := services.NewThresholdsService(database.DB)

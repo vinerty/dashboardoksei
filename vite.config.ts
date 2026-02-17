@@ -9,4 +9,20 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+<<<<<<< HEAD
+=======
+  optimizeDeps: {
+    include: ["react-is"],
+  },
+  server: {
+    // Прокси для API-запросов в dev-режиме.
+    // Все запросы /api/* пойдут на Go-бэкенд.
+    proxy: {
+      "/api": {
+        target: "http://localhost:8080",
+        changeOrigin: true,
+      },
+    },
+  },
+>>>>>>> aeaf778 (Fix dashboard: story mode, drilldown, docker build)
 });

@@ -15,8 +15,13 @@ export const PieLegend = ({ data, valueLabel, className }: PieDiagramProps) => {
             }}
           />
           <div className="flex-1">
+<<<<<<< HEAD
             <div className="text-sm font-medium text-black">{item.name}</div>
             <div className="text-xs text-gray-600">
+=======
+            <div className="text-[18px] font-medium text-black">{item.name}</div>
+            <div className="text-[16px] text-gray-600">
+>>>>>>> aeaf778 (Fix dashboard: story mode, drilldown, docker build)
               {item.value} {valueLabel}
             </div>
           </div>
